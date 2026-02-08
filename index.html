@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleydson Cley | Portfólio & Catálogo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --preto-profundo: #0E0E0E;
+            --cinza-carvao: #2A2A2A;
+            --cinza-fosco: #B5B5B5;
+            --verde-musgo-escuro: #3A4F3C;
+            --verde-musgo-pastel: #8FAF9A;
+            --off-white: #EFEDE7;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--preto-profundo);
+            color: var(--cinza-fosco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* TEXTURA INDUSTRIAL */
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+            opacity: 0.3;
+            z-index: 10;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(14, 14, 14, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .logo { color: var(--off-white); font-weight: 900; font-size: 1.2rem; letter-spacing: -1px; }
+        .nav-links a { 
+            color: var(--cinza-fosco); text-decoration: none; margin-left: 20px; 
+            font-size: 0.7rem; text-transform: uppercase; font-weight: 700; transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--verde-musgo-pastel); }
+
+        /* HEADER */
+        header {
+            height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 0 20px;
+            background: radial-gradient(circle at center, var(--cinza-carvao) 0%, var(--preto-profundo) 100%);
+        }
+        .profile-img {
+            width: 130px; height: 130px; border-radius: 50%;
+            border: 2px solid var(--verde-musgo-escuro); padding: 5px;
+            object-fit: cover; margin-bottom: 25px; transition: var(--transition);
+        }
+        .profile-img:hover { transform: scale(1.05); border-color: var(--verde-musgo-pastel); }
+        
+        h1 { 
+            font-size: clamp(3rem, 12vw, 6rem); font-weight: 900; 
+            color: var(--off-white); line-height: 0.8; letter-spacing: -4px;
+            text-transform: uppercase; margin-bottom: 15px;
+        }
+        .hero-tag { color: var(--verde-musgo-pastel); font-weight: 600; letter-spacing: 4px; text-transform: uppercase; font-size: 0.8rem; }
+
+        /* SEÇÕES */
+        section { padding: 100px 8%; max-width: 1400px; margin: auto; }
+        .section-title { 
+            font-size: 2.5rem; font-weight: 900; color: var(--off-white); 
+            text-transform: uppercase; margin-bottom: 50px; letter-spacing: -1px;
+            display: flex; align-items: center; gap: 20px;
+        }
+        .section-title::after { content: ""; flex: 1; height: 1px; background: var(--cinza-carvao); }
+
+        /* GRID DE CATÁLOGO */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .price-card {
+            background: var(--cinza-carvao);
+            padding: 35px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.03);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .price-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--verde-musgo-pastel);
+            background: #323232;
+        }
+        .category-tag {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--verde-musgo-pastel);
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .price-card h3 {
+            color: var(--off-white);
+            text-transform: uppercase;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        .price-card .value {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--off-white);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+        .price-card .value span { font-size: 1rem; color: var(--verde-musgo-pastel); }
+        
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+        .price-card li {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-order {
+            background: var(--verde-musgo-escuro);
+            color: var(--off-white);
+            text-decoration: none;
+            padding: 15px;
+            text-align: center;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+        .price-card:hover .btn-order {
+            background: var(--verde-musgo-pastel);
+            color: var(--preto-profundo);
+        }
+
+        /* DESTAQUE SOCIAL MEDIA */
+        .featured-plan {
+            grid-column: span 2;
+            background: linear-gradient(135deg, var(--verde-musgo-escuro), #253326);
+            border: none;
+        }
+        @media (max-width: 900px) { .featured-plan { grid-column: span 1; } }
+
+        /* TRABALHOS */
+        .works-gallery {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;
+        }
+        .work-item { 
+            position: relative; overflow: hidden; height: 350px; background: #000;
+        }
+        .work-item img { 
+            width: 100%; height: 100%; object-fit: cover; opacity: 0.7;
+            transition: 0.6s var(--transition);
+        }
+        .work-item:hover img { opacity: 1; transform: scale(1.05); }
+
+        /* FOOTER */
+        footer {
+            padding: 80px 5%;
+            text-align: center;
+            background: var(--preto-profundo);
+            border-top: 1px solid var(--cinza-carvao);
+        }
+        .footer-cta {
+            font-size: 1.5rem;
+            color: var(--off-white);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem; letter-spacing: -2px; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="texture-overlay"></div>
+
+    <nav>
+        <div class="logo">CLEYDSON CLEY</div>
+        <div class="nav-links">
+            <a href="#sobre">Sobre</a>
+            <a href="#precos">Catálogo</a>
+            <a href="#trabalhos">Trabalhos</a>
+        </div>
+    </nav>
+
+    <header>
+        <img src="https://industrial-amethyst-pr4t0a3b9a.edgeone.app/acea83c0-01fd-11f1-a8eb-7d0816e9617f.png" alt="Cleydson Cley" class="profile-img">
+        <p class="hero-tag">Social Media • Design • Estratégia</p>
+        <h1>VISUAL<br>IMPACT</h1>
+    </header>
+
+    <section id="sobre" class="reveal">
+        <h2 class="section-title">Sobre</h2>
+        <div style="max-width: 850px;">
+            <p style="font-size: 1.6rem; color: var(--off-white); font-weight: 300; line-height: 1.4;">
+                Transformo a presença digital de marcas, igrejas e eventos através de um <span style="color: var(--verde-musgo-pastel); font-weight: 700;">design agressivo e estratégico</span>. Foco em clareza, estética industrial e resultados diretos.
+            </p>
+        </div>
+    </section>
+
+    <section id="precos" class="reveal">
+        <h2 class="section-title">Catálogo</h2>
+        <div class="catalog-grid">
+            
+            <!-- Posts -->
+            <div class="price-card">
+                <span class="category-tag">Design Individual</span>
+                <h3>Posts Estáticos</h3>
+                <div class="value"><span>R$</span>35 / 300</div>
+                <ul>
+                    <li><i data-lucide="check" size="14"></i> Unidade: R$ 35</li>
+                    <li><i data-lucide="check" size="14"></i> Pacote 10 posts: R$ 300</li>
+                </ul>
+                <a href="https://wa.me/5522998876899?text=Me%20interessei%20pelo%20pacote%20de%20Posts%2C%20quero%20fazer%20o%20pedido" target="_blank" class="btn-order">Pedir Agora</a>
+            </div>
+
+            <!-- Carrossel -->
+            <div class="price-card">
+                <span class="category-tag">Design Estratégico</span>
+                <h3>Carrosséis</h3>
+                <div class="value"><span>R$</span>80 / 360</div>
+                <ul>
+                    <li><i data-lucide="check" size="14"></i> Até 5 páginas: R$ 80</li>
+                    <li><i data-lucide="check" size="14"></i> Pacote 5 carrosséis: R$ 360</li>
+                </ul>
+                <a href="https://wa.me/5522998876899?text=Me%20interessei%20pelo%20plano%20de%20Carross%C3%A9is%2C%20quero%20fazer%20o%20pedido" target="_blank" class="btn-order">Pedir Agora</a>
+            </div>
+
+            <!-- Stories -->
+            <div class="price-card">
+                <span class="category-tag">Engajamento</span>
+                <h3>Stories</h3>
+                <div class="value"><span>R$</span>60 / 160</div>
+                <ul>
+                    <li><i data-lucide="check" size="14"></i> Pack 5 Stories: R$ 60</li>
+                    <li><i data-lucide="check" size="14"></i> Pack 15 Stories: R$ 160</li>
+                </ul>
+                <a href="https://wa.me/5522998876899?text=Me%20interessei%20pelo%20plano%20de%20Stories%2C%20quero%20fazer%20o%20pedido" target="_blank" class="btn-order">Pedir Agora</a>
+            </div>
+
+            <!-- Landing Page -->
+            <div class="price-card">
+                <span class="category-tag">Web Design</span>
+                <h3>Landing Page</h3>
+                <div class="value"><span>R$</span>450</div>
+                <ul>
+                    <li><i data-lucide="check" size="14"></i> Foco total em conversão</li>
+                    <li><i data-lucide="check" size="14"></i> Design exclusivo e moderno</li>
+                </ul>
+                <a href="https://wa.me/5522998876899?text=Me%20interessei%20pelo%20plano%20de%20Landing%20Page%2C%20quero%20fazer%20o%20pedido" target="_blank" class="btn-order">Pedir Agora</a>
+            </div>
+
+            <!-- Site HTML -->
+            <div class="price-card">
+                <span class="category-tag">Web Design</span>
+                <h3>Site Institucional</h3>
+                <div class="value"><span>R$</span>700</div>
+                <ul>
+                    <li><i data-lucide="check" size="14"></i> Até 5 páginas em HTML</li>
+                    <li><i data-lucide="check" size="14"></i> Entrega de código limpo</li>
+                </ul>
+                <a href="https://wa.me/5522998876899?text=Me%20interessei%20pelo%20plano%20de%20Site%20Institucional%2C%20quero%20fazer%20o%20pedido" target="_blank" class="btn-order">Pedir Agora</a>
+            </div>
+
+            <!-- Social Media Básico -->
+            <div class="price-card featured-plan">
+                <span class="category-tag" style="color: var(--off-white);">Gestão Mensal</span>
+                <h3 style="color: var(--off-white);">Social Media Básico</h3>
+                <div class="value" style="color: var(--off-white);"><span>R$</span>600</div>
+                <ul style="color: var(--off-white); opacity: 0.9;">
+                    <li><i data-lucide="check" size="14"></i> Planejamento mensal</li>
+                    <li><i data-lucide="check" size="14"></i> Foco em presença digital</li>
+                </ul>
+                <a href="https://wa.me/5522998876899?text=Me%20interessei%20pelo%20Plano%20B%C3%A1sico%20Mensal%2C%20quero%20fazer%20o%20pedido" target="_blank" class="btn-order" style="background: var(--off-white); color: var(--preto-profundo);">Contratar Plano</a>
+            </div>
+
+            <!-- Social Media Completo -->
+            <div class="price-card featured-plan" style="background: var(--cinza-carvao); border: 2px solid var(--verde-musgo-pastel);">
+                <span class="category-tag">Gestão Mensal</span>
+                <h3>Social Media Completo</h3>
+                <div class="value"><span>R$</span>900</div>
+                <ul>
+                    <li><i data-lucide="check" size="14"></i> Planejamento + Criativos Full</li>
+                    <li><i data-lucide="check" size="14"></i> Perfil pronto para vender</li>
+                </ul>
+                <a href="https://wa.me/5522998876899?text=Me%20interessei%20pelo%20Plano%20Completo%20Mensal%2C%20quero%20fazer%20o%20pedido" target="_blank" class="btn-order">Contratar Plano</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="trabalhos" class="reveal">
+        <h2 class="section-title">Trabalhos</h2>
+        <div class="works-gallery">
+            <div class="work-item"><img src="https://anonymous-scarlet-ntkhdua8if.edgeone.app/c4cfa620-016a-11f1-b226-ef51d6378c49.png"></div>
+            <div class="work-item"><img src="https://yawning-gray-dslhnvgtzl.edgeone.app/file_00000000c740720e890687c3fe326530.png"></div>
+            <div class="work-item"><img src="https://characteristic-tomato-vk1sg0ncwo.edgeone.app/332b1a60-016a-11f1-b226-ef51d6378c49.png"></div>
+            <div class="work-item"><img src="https://coherent-apricot-shxgp9umfh.edgeone.app/88978460-009e-11f1-b4de-8f95f69e8066.png"></div>
+            <div class="work-item"><img src="https://hidden-orange-mdlj32zgus.edgeone.app/file_00000000d0e871f6921bd0a14675fb58.png"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-cta">Pronto para começar hoje?</p>
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <a href="https://wa.me/5522998876899" class="btn-order" style="padding: 15px 40px;">WhatsApp</a>
+            <a href="https://instagram.com/cleey_sz" class="btn-order" style="background: transparent; border: 1px solid var(--cinza-fosco); padding: 15px 40px;">Instagram</a>
+        </div>
+        <p style="margin-top: 50px; font-size: 0.7rem; opacity: 0.4; letter-spacing: 2px;">
+            © 2024 CLEYDSON CLEY • VISUAL ESTRATÉGICO
+        </p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
